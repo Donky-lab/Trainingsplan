@@ -1,0 +1,4655 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Training Dashboard – Neuer Plan</title>
+<style>
+:root {
+  --bg:#0b0d11; --card:#141821; --ink:#f3f6fa; --muted:#9aa3ae;
+  --border:rgba(255,255,255,.12); --accent:#32d1ff;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Helvetica,Arial,sans-serif;}
+.app{max-width:1200px;margin:0 auto;padding:16px}
+h1{font-size:22px;margin:6px 0 4px}
+.sub{color:var(--muted);margin-bottom:18px}
+
+.day{background:var(--card);border:1px solid var(--border);border-radius:14px;margin-bottom:18px;overflow:hidden}
+.day > summary{list-style:none;cursor:pointer;padding:14px 16px;font-weight:900}
+.day > summary::-webkit-details-marker{display:none}
+.day[open] > summary{color:var(--accent)}
+
+.exercise{padding:14px 16px;border-top:1px dashed var(--border)}
+.ename{font-weight:800}
+.esub{font-size:12px;color:var(--muted);margin:4px 0 10px}
+
+.week{border:1px solid var(--border);border-radius:12px;margin:10px 0;background:#0f1320}
+.week > summary{list-style:none;cursor:pointer;padding:10px 12px;font-weight:800}
+.week > summary::-webkit-details-marker{display:none}
+.week[open] > summary{color:var(--accent)}
+.week-content{padding:10px 12px;background:#0e1117}
+
+.set-row{
+  display:grid;
+  grid-template-columns:44px minmax(64px,1fr) minmax(64px,1fr);
+  gap:6px;
+  margin-bottom:6px
+}
+input{
+  padding:6px 6px;
+  font-size:13px;
+}
+.slabel{
+  padding:6px;
+  font-size:11px;
+}
+.slabel{text-align:center;font-size:12px;border:1px solid var(--border);border-radius:8px;padding:6px}
+input, textarea{background:#0e1117;border:1px solid var(--border);border-radius:8px;
+color:var(--ink);padding:8px;font-size:14px}
+textarea.comment{width:100%;resize:none;overflow:hidden}
+.cbox{margin-top:8px}
+.cbox summary{font-size:13px;color:var(--muted)}
+.footer{text-align:center;color:var(--muted);font-size:12px;margin:28px 0}
+
+.statusbar{display:flex;justify-content:center;margin:-6px 0 14px}
+.badge{font-size:12px;color:var(--muted);border:1px solid var(--border);padding:6px 10px;border-radius:999px;transition:all .2s ease;opacity:.55}
+.badge.on{opacity:1;color:var(--ink);border-color:rgba(50,209,255,.45);box-shadow:0 0 0 3px rgba(50,209,255,.08)}
+.badge.err{border-color:rgba(255,80,80,.55);box-shadow:0 0 0 3px rgba(255,80,80,.10)}
+.warn{margin:-6px 0 16px;padding:10px 12px;border-radius:12px;border:1px solid rgba(255,80,80,.35);background:rgba(255,80,80,.08);color:var(--ink);font-size:13px}
+
+</style>
+</head>
+<body>
+<div class="app">
+  <h1>Training Dashboard</h1>
+  <div class="sub">Neuer Trainingsplan · Wochenweise Dokumentation</div>
+
+  <div class="statusbar">
+    <span id="saveBadge" class="badge" aria-live="polite">Gespeichert</span>
+  </div>
+  <div id="storageWarn" class="warn" style="display:none">
+    Speichern ist in diesem Browser-Kontext nicht möglich (häufig: Privatmodus oder Website-Daten blockiert).
+  </div>
+
+
+  <details class="day" open>
+    <summary>🔵 Montag – Push (+ Mini-Seitdelt-Reiz)</summary>
+    <div class="exercise"><div class="ename">Bankdrücken (LH)</div><div class="esub">4×6–8</div>
+        <details class="week">
+          <summary>W1</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="mo.bp.w1.s1.kg">
+                <input placeholder="Wdh" data-k="mo.bp.w1.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="mo.bp.w1.s2.kg">
+                <input placeholder="Wdh" data-k="mo.bp.w1.s2.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S3</div>
+                <input placeholder="kg" data-k="mo.bp.w1.s3.kg">
+                <input placeholder="Wdh" data-k="mo.bp.w1.s3.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S4</div>
+                <input placeholder="kg" data-k="mo.bp.w1.s4.kg">
+                <input placeholder="Wdh" data-k="mo.bp.w1.s4.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="mo.bp.w1.comment" placeholder="Kommentar Woche 1"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        
+        <details class="week">
+          <summary>W2</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="mo.bp.w2.s1.kg">
+                <input placeholder="Wdh" data-k="mo.bp.w2.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="mo.bp.w2.s2.kg">
+                <input placeholder="Wdh" data-k="mo.bp.w2.s2.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S3</div>
+                <input placeholder="kg" data-k="mo.bp.w2.s3.kg">
+                <input placeholder="Wdh" data-k="mo.bp.w2.s3.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S4</div>
+                <input placeholder="kg" data-k="mo.bp.w2.s4.kg">
+                <input placeholder="Wdh" data-k="mo.bp.w2.s4.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="mo.bp.w2.comment" placeholder="Kommentar Woche 2"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        
+        <details class="week">
+          <summary>W3</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="mo.bp.w3.s1.kg">
+                <input placeholder="Wdh" data-k="mo.bp.w3.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="mo.bp.w3.s2.kg">
+                <input placeholder="Wdh" data-k="mo.bp.w3.s2.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S3</div>
+                <input placeholder="kg" data-k="mo.bp.w3.s3.kg">
+                <input placeholder="Wdh" data-k="mo.bp.w3.s3.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S4</div>
+                <input placeholder="kg" data-k="mo.bp.w3.s4.kg">
+                <input placeholder="Wdh" data-k="mo.bp.w3.s4.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="mo.bp.w3.comment" placeholder="Kommentar Woche 3"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        
+        <details class="week">
+          <summary>W4</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="mo.bp.w4.s1.kg">
+                <input placeholder="Wdh" data-k="mo.bp.w4.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="mo.bp.w4.s2.kg">
+                <input placeholder="Wdh" data-k="mo.bp.w4.s2.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S3</div>
+                <input placeholder="kg" data-k="mo.bp.w4.s3.kg">
+                <input placeholder="Wdh" data-k="mo.bp.w4.s3.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S4</div>
+                <input placeholder="kg" data-k="mo.bp.w4.s4.kg">
+                <input placeholder="Wdh" data-k="mo.bp.w4.s4.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="mo.bp.w4.comment" placeholder="Kommentar Woche 4"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        </div>
+    <div class="exercise"><div class="ename">Schrägbankdrücken (LH/KH)</div><div class="esub">3×6–8</div>
+        <details class="week">
+          <summary>W1</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="mo.ib.w1.s1.kg">
+                <input placeholder="Wdh" data-k="mo.ib.w1.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="mo.ib.w1.s2.kg">
+                <input placeholder="Wdh" data-k="mo.ib.w1.s2.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S3</div>
+                <input placeholder="kg" data-k="mo.ib.w1.s3.kg">
+                <input placeholder="Wdh" data-k="mo.ib.w1.s3.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="mo.ib.w1.comment" placeholder="Kommentar Woche 1"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        
+        <details class="week">
+          <summary>W2</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="mo.ib.w2.s1.kg">
+                <input placeholder="Wdh" data-k="mo.ib.w2.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="mo.ib.w2.s2.kg">
+                <input placeholder="Wdh" data-k="mo.ib.w2.s2.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S3</div>
+                <input placeholder="kg" data-k="mo.ib.w2.s3.kg">
+                <input placeholder="Wdh" data-k="mo.ib.w2.s3.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="mo.ib.w2.comment" placeholder="Kommentar Woche 2"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        
+        <details class="week">
+          <summary>W3</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="mo.ib.w3.s1.kg">
+                <input placeholder="Wdh" data-k="mo.ib.w3.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="mo.ib.w3.s2.kg">
+                <input placeholder="Wdh" data-k="mo.ib.w3.s2.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S3</div>
+                <input placeholder="kg" data-k="mo.ib.w3.s3.kg">
+                <input placeholder="Wdh" data-k="mo.ib.w3.s3.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="mo.ib.w3.comment" placeholder="Kommentar Woche 3"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        
+        <details class="week">
+          <summary>W4</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="mo.ib.w4.s1.kg">
+                <input placeholder="Wdh" data-k="mo.ib.w4.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="mo.ib.w4.s2.kg">
+                <input placeholder="Wdh" data-k="mo.ib.w4.s2.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S3</div>
+                <input placeholder="kg" data-k="mo.ib.w4.s3.kg">
+                <input placeholder="Wdh" data-k="mo.ib.w4.s3.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="mo.ib.w4.comment" placeholder="Kommentar Woche 4"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        </div>
+    <div class="exercise"><div class="ename">Dips mit Zusatzgewicht</div><div class="esub">3×6–8</div>
+        <details class="week">
+          <summary>W1</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="mo.dips.w1.s1.kg">
+                <input placeholder="Wdh" data-k="mo.dips.w1.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="mo.dips.w1.s2.kg">
+                <input placeholder="Wdh" data-k="mo.dips.w1.s2.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S3</div>
+                <input placeholder="kg" data-k="mo.dips.w1.s3.kg">
+                <input placeholder="Wdh" data-k="mo.dips.w1.s3.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="mo.dips.w1.comment" placeholder="Kommentar Woche 1"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        
+        <details class="week">
+          <summary>W2</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="mo.dips.w2.s1.kg">
+                <input placeholder="Wdh" data-k="mo.dips.w2.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="mo.dips.w2.s2.kg">
+                <input placeholder="Wdh" data-k="mo.dips.w2.s2.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S3</div>
+                <input placeholder="kg" data-k="mo.dips.w2.s3.kg">
+                <input placeholder="Wdh" data-k="mo.dips.w2.s3.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="mo.dips.w2.comment" placeholder="Kommentar Woche 2"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        
+        <details class="week">
+          <summary>W3</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="mo.dips.w3.s1.kg">
+                <input placeholder="Wdh" data-k="mo.dips.w3.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="mo.dips.w3.s2.kg">
+                <input placeholder="Wdh" data-k="mo.dips.w3.s2.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S3</div>
+                <input placeholder="kg" data-k="mo.dips.w3.s3.kg">
+                <input placeholder="Wdh" data-k="mo.dips.w3.s3.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="mo.dips.w3.comment" placeholder="Kommentar Woche 3"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        
+        <details class="week">
+          <summary>W4</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="mo.dips.w4.s1.kg">
+                <input placeholder="Wdh" data-k="mo.dips.w4.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="mo.dips.w4.s2.kg">
+                <input placeholder="Wdh" data-k="mo.dips.w4.s2.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S3</div>
+                <input placeholder="kg" data-k="mo.dips.w4.s3.kg">
+                <input placeholder="Wdh" data-k="mo.dips.w4.s3.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="mo.dips.w4.comment" placeholder="Kommentar Woche 4"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        </div>
+    <div class="exercise"><div class="ename">Butterfly / Kabel Flys</div><div class="esub">2×10–12</div>
+        <details class="week">
+          <summary>W1</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="mo.fly.w1.s1.kg">
+                <input placeholder="Wdh" data-k="mo.fly.w1.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="mo.fly.w1.s2.kg">
+                <input placeholder="Wdh" data-k="mo.fly.w1.s2.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="mo.fly.w1.comment" placeholder="Kommentar Woche 1"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        
+        <details class="week">
+          <summary>W2</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="mo.fly.w2.s1.kg">
+                <input placeholder="Wdh" data-k="mo.fly.w2.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="mo.fly.w2.s2.kg">
+                <input placeholder="Wdh" data-k="mo.fly.w2.s2.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="mo.fly.w2.comment" placeholder="Kommentar Woche 2"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        
+        <details class="week">
+          <summary>W3</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="mo.fly.w3.s1.kg">
+                <input placeholder="Wdh" data-k="mo.fly.w3.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="mo.fly.w3.s2.kg">
+                <input placeholder="Wdh" data-k="mo.fly.w3.s2.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="mo.fly.w3.comment" placeholder="Kommentar Woche 3"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        
+        <details class="week">
+          <summary>W4</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="mo.fly.w4.s1.kg">
+                <input placeholder="Wdh" data-k="mo.fly.w4.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="mo.fly.w4.s2.kg">
+                <input placeholder="Wdh" data-k="mo.fly.w4.s2.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="mo.fly.w4.comment" placeholder="Kommentar Woche 4"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        </div>
+    <div class="exercise"><div class="ename">Trizeps Pushdowns einarmig</div><div class="esub">3×10–12</div>
+        <details class="week">
+          <summary>W1</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="mo.tri.w1.s1.kg">
+                <input placeholder="Wdh" data-k="mo.tri.w1.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="mo.tri.w1.s2.kg">
+                <input placeholder="Wdh" data-k="mo.tri.w1.s2.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S3</div>
+                <input placeholder="kg" data-k="mo.tri.w1.s3.kg">
+                <input placeholder="Wdh" data-k="mo.tri.w1.s3.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="mo.tri.w1.comment" placeholder="Kommentar Woche 1"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        
+        <details class="week">
+          <summary>W2</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="mo.tri.w2.s1.kg">
+                <input placeholder="Wdh" data-k="mo.tri.w2.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="mo.tri.w2.s2.kg">
+                <input placeholder="Wdh" data-k="mo.tri.w2.s2.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S3</div>
+                <input placeholder="kg" data-k="mo.tri.w2.s3.kg">
+                <input placeholder="Wdh" data-k="mo.tri.w2.s3.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="mo.tri.w2.comment" placeholder="Kommentar Woche 2"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        
+        <details class="week">
+          <summary>W3</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="mo.tri.w3.s1.kg">
+                <input placeholder="Wdh" data-k="mo.tri.w3.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="mo.tri.w3.s2.kg">
+                <input placeholder="Wdh" data-k="mo.tri.w3.s2.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S3</div>
+                <input placeholder="kg" data-k="mo.tri.w3.s3.kg">
+                <input placeholder="Wdh" data-k="mo.tri.w3.s3.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="mo.tri.w3.comment" placeholder="Kommentar Woche 3"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        
+        <details class="week">
+          <summary>W4</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="mo.tri.w4.s1.kg">
+                <input placeholder="Wdh" data-k="mo.tri.w4.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="mo.tri.w4.s2.kg">
+                <input placeholder="Wdh" data-k="mo.tri.w4.s2.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S3</div>
+                <input placeholder="kg" data-k="mo.tri.w4.s3.kg">
+                <input placeholder="Wdh" data-k="mo.tri.w4.s3.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="mo.tri.w4.comment" placeholder="Kommentar Woche 4"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        </div>
+    <div class="exercise"><div class="ename">Overhead Trizeps Extensions</div><div class="esub">2–3×10–12</div>
+        <details class="week">
+          <summary>W1</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="mo.trio.w1.s1.kg">
+                <input placeholder="Wdh" data-k="mo.trio.w1.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="mo.trio.w1.s2.kg">
+                <input placeholder="Wdh" data-k="mo.trio.w1.s2.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S3</div>
+                <input placeholder="kg" data-k="mo.trio.w1.s3.kg">
+                <input placeholder="Wdh" data-k="mo.trio.w1.s3.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="mo.trio.w1.comment" placeholder="Kommentar Woche 1"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        
+        <details class="week">
+          <summary>W2</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="mo.trio.w2.s1.kg">
+                <input placeholder="Wdh" data-k="mo.trio.w2.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="mo.trio.w2.s2.kg">
+                <input placeholder="Wdh" data-k="mo.trio.w2.s2.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S3</div>
+                <input placeholder="kg" data-k="mo.trio.w2.s3.kg">
+                <input placeholder="Wdh" data-k="mo.trio.w2.s3.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="mo.trio.w2.comment" placeholder="Kommentar Woche 2"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        
+        <details class="week">
+          <summary>W3</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="mo.trio.w3.s1.kg">
+                <input placeholder="Wdh" data-k="mo.trio.w3.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="mo.trio.w3.s2.kg">
+                <input placeholder="Wdh" data-k="mo.trio.w3.s2.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S3</div>
+                <input placeholder="kg" data-k="mo.trio.w3.s3.kg">
+                <input placeholder="Wdh" data-k="mo.trio.w3.s3.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="mo.trio.w3.comment" placeholder="Kommentar Woche 3"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        
+        <details class="week">
+          <summary>W4</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="mo.trio.w4.s1.kg">
+                <input placeholder="Wdh" data-k="mo.trio.w4.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="mo.trio.w4.s2.kg">
+                <input placeholder="Wdh" data-k="mo.trio.w4.s2.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S3</div>
+                <input placeholder="kg" data-k="mo.trio.w4.s3.kg">
+                <input placeholder="Wdh" data-k="mo.trio.w4.s3.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="mo.trio.w4.comment" placeholder="Kommentar Woche 4"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        </div>
+    <div class="exercise"><div class="ename">Seitheben (KH, leicht)</div><div class="esub">2×15–20 · RIR 3–4</div>
+        <details class="week">
+          <summary>W1</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="mo.lat.w1.s1.kg">
+                <input placeholder="Wdh" data-k="mo.lat.w1.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="mo.lat.w1.s2.kg">
+                <input placeholder="Wdh" data-k="mo.lat.w1.s2.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="mo.lat.w1.comment" placeholder="Kommentar Woche 1"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        
+        <details class="week">
+          <summary>W2</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="mo.lat.w2.s1.kg">
+                <input placeholder="Wdh" data-k="mo.lat.w2.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="mo.lat.w2.s2.kg">
+                <input placeholder="Wdh" data-k="mo.lat.w2.s2.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="mo.lat.w2.comment" placeholder="Kommentar Woche 2"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        
+        <details class="week">
+          <summary>W3</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="mo.lat.w3.s1.kg">
+                <input placeholder="Wdh" data-k="mo.lat.w3.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="mo.lat.w3.s2.kg">
+                <input placeholder="Wdh" data-k="mo.lat.w3.s2.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="mo.lat.w3.comment" placeholder="Kommentar Woche 3"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        
+        <details class="week">
+          <summary>W4</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="mo.lat.w4.s1.kg">
+                <input placeholder="Wdh" data-k="mo.lat.w4.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="mo.lat.w4.s2.kg">
+                <input placeholder="Wdh" data-k="mo.lat.w4.s2.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="mo.lat.w4.comment" placeholder="Kommentar Woche 4"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        </div>
+  </details>
+
+  <details class="day">
+    <summary>🔴 Dienstag – Legs</summary>
+    <div class="exercise"><div class="ename">Back Squats</div><div class="esub">4×6–8</div>
+        <details class="week">
+          <summary>W1</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="tu.sq.w1.s1.kg">
+                <input placeholder="Wdh" data-k="tu.sq.w1.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="tu.sq.w1.s2.kg">
+                <input placeholder="Wdh" data-k="tu.sq.w1.s2.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S3</div>
+                <input placeholder="kg" data-k="tu.sq.w1.s3.kg">
+                <input placeholder="Wdh" data-k="tu.sq.w1.s3.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S4</div>
+                <input placeholder="kg" data-k="tu.sq.w1.s4.kg">
+                <input placeholder="Wdh" data-k="tu.sq.w1.s4.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="tu.sq.w1.comment" placeholder="Kommentar Woche 1"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        
+        <details class="week">
+          <summary>W2</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="tu.sq.w2.s1.kg">
+                <input placeholder="Wdh" data-k="tu.sq.w2.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="tu.sq.w2.s2.kg">
+                <input placeholder="Wdh" data-k="tu.sq.w2.s2.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S3</div>
+                <input placeholder="kg" data-k="tu.sq.w2.s3.kg">
+                <input placeholder="Wdh" data-k="tu.sq.w2.s3.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S4</div>
+                <input placeholder="kg" data-k="tu.sq.w2.s4.kg">
+                <input placeholder="Wdh" data-k="tu.sq.w2.s4.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="tu.sq.w2.comment" placeholder="Kommentar Woche 2"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        
+        <details class="week">
+          <summary>W3</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="tu.sq.w3.s1.kg">
+                <input placeholder="Wdh" data-k="tu.sq.w3.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="tu.sq.w3.s2.kg">
+                <input placeholder="Wdh" data-k="tu.sq.w3.s2.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S3</div>
+                <input placeholder="kg" data-k="tu.sq.w3.s3.kg">
+                <input placeholder="Wdh" data-k="tu.sq.w3.s3.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S4</div>
+                <input placeholder="kg" data-k="tu.sq.w3.s4.kg">
+                <input placeholder="Wdh" data-k="tu.sq.w3.s4.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="tu.sq.w3.comment" placeholder="Kommentar Woche 3"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        
+        <details class="week">
+          <summary>W4</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="tu.sq.w4.s1.kg">
+                <input placeholder="Wdh" data-k="tu.sq.w4.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="tu.sq.w4.s2.kg">
+                <input placeholder="Wdh" data-k="tu.sq.w4.s2.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S3</div>
+                <input placeholder="kg" data-k="tu.sq.w4.s3.kg">
+                <input placeholder="Wdh" data-k="tu.sq.w4.s3.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S4</div>
+                <input placeholder="kg" data-k="tu.sq.w4.s4.kg">
+                <input placeholder="Wdh" data-k="tu.sq.w4.s4.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="tu.sq.w4.comment" placeholder="Kommentar Woche 4"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        </div>
+    <div class="exercise"><div class="ename">Hip Thrusts</div><div class="esub">3×8–10</div>
+        <details class="week">
+          <summary>W1</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="tu.ht.w1.s1.kg">
+                <input placeholder="Wdh" data-k="tu.ht.w1.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="tu.ht.w1.s2.kg">
+                <input placeholder="Wdh" data-k="tu.ht.w1.s2.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S3</div>
+                <input placeholder="kg" data-k="tu.ht.w1.s3.kg">
+                <input placeholder="Wdh" data-k="tu.ht.w1.s3.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="tu.ht.w1.comment" placeholder="Kommentar Woche 1"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        
+        <details class="week">
+          <summary>W2</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="tu.ht.w2.s1.kg">
+                <input placeholder="Wdh" data-k="tu.ht.w2.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="tu.ht.w2.s2.kg">
+                <input placeholder="Wdh" data-k="tu.ht.w2.s2.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S3</div>
+                <input placeholder="kg" data-k="tu.ht.w2.s3.kg">
+                <input placeholder="Wdh" data-k="tu.ht.w2.s3.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="tu.ht.w2.comment" placeholder="Kommentar Woche 2"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        
+        <details class="week">
+          <summary>W3</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="tu.ht.w3.s1.kg">
+                <input placeholder="Wdh" data-k="tu.ht.w3.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="tu.ht.w3.s2.kg">
+                <input placeholder="Wdh" data-k="tu.ht.w3.s2.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S3</div>
+                <input placeholder="kg" data-k="tu.ht.w3.s3.kg">
+                <input placeholder="Wdh" data-k="tu.ht.w3.s3.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="tu.ht.w3.comment" placeholder="Kommentar Woche 3"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        
+        <details class="week">
+          <summary>W4</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="tu.ht.w4.s1.kg">
+                <input placeholder="Wdh" data-k="tu.ht.w4.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="tu.ht.w4.s2.kg">
+                <input placeholder="Wdh" data-k="tu.ht.w4.s2.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S3</div>
+                <input placeholder="kg" data-k="tu.ht.w4.s3.kg">
+                <input placeholder="Wdh" data-k="tu.ht.w4.s3.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="tu.ht.w4.comment" placeholder="Kommentar Woche 4"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        </div>
+    <div class="exercise"><div class="ename">Beinbeuger (Maschine)</div><div class="esub">3×10–12</div>
+        <details class="week">
+          <summary>W1</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="tu.curl.w1.s1.kg">
+                <input placeholder="Wdh" data-k="tu.curl.w1.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="tu.curl.w1.s2.kg">
+                <input placeholder="Wdh" data-k="tu.curl.w1.s2.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S3</div>
+                <input placeholder="kg" data-k="tu.curl.w1.s3.kg">
+                <input placeholder="Wdh" data-k="tu.curl.w1.s3.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="tu.curl.w1.comment" placeholder="Kommentar Woche 1"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        
+        <details class="week">
+          <summary>W2</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="tu.curl.w2.s1.kg">
+                <input placeholder="Wdh" data-k="tu.curl.w2.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="tu.curl.w2.s2.kg">
+                <input placeholder="Wdh" data-k="tu.curl.w2.s2.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S3</div>
+                <input placeholder="kg" data-k="tu.curl.w2.s3.kg">
+                <input placeholder="Wdh" data-k="tu.curl.w2.s3.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="tu.curl.w2.comment" placeholder="Kommentar Woche 2"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        
+        <details class="week">
+          <summary>W3</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="tu.curl.w3.s1.kg">
+                <input placeholder="Wdh" data-k="tu.curl.w3.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="tu.curl.w3.s2.kg">
+                <input placeholder="Wdh" data-k="tu.curl.w3.s2.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S3</div>
+                <input placeholder="kg" data-k="tu.curl.w3.s3.kg">
+                <input placeholder="Wdh" data-k="tu.curl.w3.s3.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="tu.curl.w3.comment" placeholder="Kommentar Woche 3"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        
+        <details class="week">
+          <summary>W4</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="tu.curl.w4.s1.kg">
+                <input placeholder="Wdh" data-k="tu.curl.w4.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="tu.curl.w4.s2.kg">
+                <input placeholder="Wdh" data-k="tu.curl.w4.s2.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S3</div>
+                <input placeholder="kg" data-k="tu.curl.w4.s3.kg">
+                <input placeholder="Wdh" data-k="tu.curl.w4.s3.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="tu.curl.w4.comment" placeholder="Kommentar Woche 4"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        </div>
+    <div class="exercise"><div class="ename">Beinstrecker</div><div class="esub">2×10–12</div>
+        <details class="week">
+          <summary>W1</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="tu.ext.w1.s1.kg">
+                <input placeholder="Wdh" data-k="tu.ext.w1.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="tu.ext.w1.s2.kg">
+                <input placeholder="Wdh" data-k="tu.ext.w1.s2.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="tu.ext.w1.comment" placeholder="Kommentar Woche 1"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        
+        <details class="week">
+          <summary>W2</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="tu.ext.w2.s1.kg">
+                <input placeholder="Wdh" data-k="tu.ext.w2.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="tu.ext.w2.s2.kg">
+                <input placeholder="Wdh" data-k="tu.ext.w2.s2.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="tu.ext.w2.comment" placeholder="Kommentar Woche 2"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        
+        <details class="week">
+          <summary>W3</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="tu.ext.w3.s1.kg">
+                <input placeholder="Wdh" data-k="tu.ext.w3.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="tu.ext.w3.s2.kg">
+                <input placeholder="Wdh" data-k="tu.ext.w3.s2.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="tu.ext.w3.comment" placeholder="Kommentar Woche 3"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        
+        <details class="week">
+          <summary>W4</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="tu.ext.w4.s1.kg">
+                <input placeholder="Wdh" data-k="tu.ext.w4.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="tu.ext.w4.s2.kg">
+                <input placeholder="Wdh" data-k="tu.ext.w4.s2.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="tu.ext.w4.comment" placeholder="Kommentar Woche 4"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        </div>
+    <div class="exercise"><div class="ename">Wadenheben</div><div class="esub">4×12–15</div>
+        <details class="week">
+          <summary>W1</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="tu.calf.w1.s1.kg">
+                <input placeholder="Wdh" data-k="tu.calf.w1.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="tu.calf.w1.s2.kg">
+                <input placeholder="Wdh" data-k="tu.calf.w1.s2.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S3</div>
+                <input placeholder="kg" data-k="tu.calf.w1.s3.kg">
+                <input placeholder="Wdh" data-k="tu.calf.w1.s3.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S4</div>
+                <input placeholder="kg" data-k="tu.calf.w1.s4.kg">
+                <input placeholder="Wdh" data-k="tu.calf.w1.s4.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="tu.calf.w1.comment" placeholder="Kommentar Woche 1"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        
+        <details class="week">
+          <summary>W2</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="tu.calf.w2.s1.kg">
+                <input placeholder="Wdh" data-k="tu.calf.w2.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="tu.calf.w2.s2.kg">
+                <input placeholder="Wdh" data-k="tu.calf.w2.s2.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S3</div>
+                <input placeholder="kg" data-k="tu.calf.w2.s3.kg">
+                <input placeholder="Wdh" data-k="tu.calf.w2.s3.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S4</div>
+                <input placeholder="kg" data-k="tu.calf.w2.s4.kg">
+                <input placeholder="Wdh" data-k="tu.calf.w2.s4.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="tu.calf.w2.comment" placeholder="Kommentar Woche 2"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        
+        <details class="week">
+          <summary>W3</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="tu.calf.w3.s1.kg">
+                <input placeholder="Wdh" data-k="tu.calf.w3.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="tu.calf.w3.s2.kg">
+                <input placeholder="Wdh" data-k="tu.calf.w3.s2.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S3</div>
+                <input placeholder="kg" data-k="tu.calf.w3.s3.kg">
+                <input placeholder="Wdh" data-k="tu.calf.w3.s3.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S4</div>
+                <input placeholder="kg" data-k="tu.calf.w3.s4.kg">
+                <input placeholder="Wdh" data-k="tu.calf.w3.s4.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="tu.calf.w3.comment" placeholder="Kommentar Woche 3"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        
+        <details class="week">
+          <summary>W4</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="tu.calf.w4.s1.kg">
+                <input placeholder="Wdh" data-k="tu.calf.w4.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="tu.calf.w4.s2.kg">
+                <input placeholder="Wdh" data-k="tu.calf.w4.s2.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S3</div>
+                <input placeholder="kg" data-k="tu.calf.w4.s3.kg">
+                <input placeholder="Wdh" data-k="tu.calf.w4.s3.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S4</div>
+                <input placeholder="kg" data-k="tu.calf.w4.s4.kg">
+                <input placeholder="Wdh" data-k="tu.calf.w4.s4.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="tu.calf.w4.comment" placeholder="Kommentar Woche 4"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        </div>
+    <div class="exercise"><div class="ename">Crunches Kabel</div><div class="esub">3×12–15</div>
+        <details class="week">
+          <summary>W1</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="tu.core.w1.s1.kg">
+                <input placeholder="Wdh" data-k="tu.core.w1.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="tu.core.w1.s2.kg">
+                <input placeholder="Wdh" data-k="tu.core.w1.s2.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S3</div>
+                <input placeholder="kg" data-k="tu.core.w1.s3.kg">
+                <input placeholder="Wdh" data-k="tu.core.w1.s3.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="tu.core.w1.comment" placeholder="Kommentar Woche 1"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        
+        <details class="week">
+          <summary>W2</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="tu.core.w2.s1.kg">
+                <input placeholder="Wdh" data-k="tu.core.w2.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="tu.core.w2.s2.kg">
+                <input placeholder="Wdh" data-k="tu.core.w2.s2.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S3</div>
+                <input placeholder="kg" data-k="tu.core.w2.s3.kg">
+                <input placeholder="Wdh" data-k="tu.core.w2.s3.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="tu.core.w2.comment" placeholder="Kommentar Woche 2"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        
+        <details class="week">
+          <summary>W3</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="tu.core.w3.s1.kg">
+                <input placeholder="Wdh" data-k="tu.core.w3.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="tu.core.w3.s2.kg">
+                <input placeholder="Wdh" data-k="tu.core.w3.s2.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S3</div>
+                <input placeholder="kg" data-k="tu.core.w3.s3.kg">
+                <input placeholder="Wdh" data-k="tu.core.w3.s3.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="tu.core.w3.comment" placeholder="Kommentar Woche 3"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        
+        <details class="week">
+          <summary>W4</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="tu.core.w4.s1.kg">
+                <input placeholder="Wdh" data-k="tu.core.w4.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="tu.core.w4.s2.kg">
+                <input placeholder="Wdh" data-k="tu.core.w4.s2.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S3</div>
+                <input placeholder="kg" data-k="tu.core.w4.s3.kg">
+                <input placeholder="Wdh" data-k="tu.core.w4.s3.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="tu.core.w4.comment" placeholder="Kommentar Woche 4"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        </div>
+  </details>
+
+  <details class="day">
+    <summary>🔵 Mittwoch – Pull</summary>
+    <div class="exercise"><div class="ename">Klimmzüge mit Zusatzgewicht</div><div class="esub">4×6–8</div>
+        <details class="week">
+          <summary>W1</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="we.pull.w1.s1.kg">
+                <input placeholder="Wdh" data-k="we.pull.w1.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="we.pull.w1.s2.kg">
+                <input placeholder="Wdh" data-k="we.pull.w1.s2.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S3</div>
+                <input placeholder="kg" data-k="we.pull.w1.s3.kg">
+                <input placeholder="Wdh" data-k="we.pull.w1.s3.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S4</div>
+                <input placeholder="kg" data-k="we.pull.w1.s4.kg">
+                <input placeholder="Wdh" data-k="we.pull.w1.s4.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="we.pull.w1.comment" placeholder="Kommentar Woche 1"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        
+        <details class="week">
+          <summary>W2</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="we.pull.w2.s1.kg">
+                <input placeholder="Wdh" data-k="we.pull.w2.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="we.pull.w2.s2.kg">
+                <input placeholder="Wdh" data-k="we.pull.w2.s2.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S3</div>
+                <input placeholder="kg" data-k="we.pull.w2.s3.kg">
+                <input placeholder="Wdh" data-k="we.pull.w2.s3.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S4</div>
+                <input placeholder="kg" data-k="we.pull.w2.s4.kg">
+                <input placeholder="Wdh" data-k="we.pull.w2.s4.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="we.pull.w2.comment" placeholder="Kommentar Woche 2"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        
+        <details class="week">
+          <summary>W3</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="we.pull.w3.s1.kg">
+                <input placeholder="Wdh" data-k="we.pull.w3.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="we.pull.w3.s2.kg">
+                <input placeholder="Wdh" data-k="we.pull.w3.s2.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S3</div>
+                <input placeholder="kg" data-k="we.pull.w3.s3.kg">
+                <input placeholder="Wdh" data-k="we.pull.w3.s3.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S4</div>
+                <input placeholder="kg" data-k="we.pull.w3.s4.kg">
+                <input placeholder="Wdh" data-k="we.pull.w3.s4.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="we.pull.w3.comment" placeholder="Kommentar Woche 3"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        
+        <details class="week">
+          <summary>W4</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="we.pull.w4.s1.kg">
+                <input placeholder="Wdh" data-k="we.pull.w4.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="we.pull.w4.s2.kg">
+                <input placeholder="Wdh" data-k="we.pull.w4.s2.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S3</div>
+                <input placeholder="kg" data-k="we.pull.w4.s3.kg">
+                <input placeholder="Wdh" data-k="we.pull.w4.s3.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S4</div>
+                <input placeholder="kg" data-k="we.pull.w4.s4.kg">
+                <input placeholder="Wdh" data-k="we.pull.w4.s4.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="we.pull.w4.comment" placeholder="Kommentar Woche 4"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        </div>
+    <div class="exercise"><div class="ename">Langhantelrudern</div><div class="esub">3×6–8</div>
+        <details class="week">
+          <summary>W1</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="we.row.w1.s1.kg">
+                <input placeholder="Wdh" data-k="we.row.w1.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="we.row.w1.s2.kg">
+                <input placeholder="Wdh" data-k="we.row.w1.s2.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S3</div>
+                <input placeholder="kg" data-k="we.row.w1.s3.kg">
+                <input placeholder="Wdh" data-k="we.row.w1.s3.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="we.row.w1.comment" placeholder="Kommentar Woche 1"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        
+        <details class="week">
+          <summary>W2</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="we.row.w2.s1.kg">
+                <input placeholder="Wdh" data-k="we.row.w2.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="we.row.w2.s2.kg">
+                <input placeholder="Wdh" data-k="we.row.w2.s2.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S3</div>
+                <input placeholder="kg" data-k="we.row.w2.s3.kg">
+                <input placeholder="Wdh" data-k="we.row.w2.s3.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="we.row.w2.comment" placeholder="Kommentar Woche 2"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        
+        <details class="week">
+          <summary>W3</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="we.row.w3.s1.kg">
+                <input placeholder="Wdh" data-k="we.row.w3.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="we.row.w3.s2.kg">
+                <input placeholder="Wdh" data-k="we.row.w3.s2.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S3</div>
+                <input placeholder="kg" data-k="we.row.w3.s3.kg">
+                <input placeholder="Wdh" data-k="we.row.w3.s3.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="we.row.w3.comment" placeholder="Kommentar Woche 3"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        
+        <details class="week">
+          <summary>W4</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="we.row.w4.s1.kg">
+                <input placeholder="Wdh" data-k="we.row.w4.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="we.row.w4.s2.kg">
+                <input placeholder="Wdh" data-k="we.row.w4.s2.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S3</div>
+                <input placeholder="kg" data-k="we.row.w4.s3.kg">
+                <input placeholder="Wdh" data-k="we.row.w4.s3.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="we.row.w4.comment" placeholder="Kommentar Woche 4"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        </div>
+    <div class="exercise"><div class="ename">Rudern einarmig (KH)</div><div class="esub">3×8–12</div>
+        <details class="week">
+          <summary>W1</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="we.dbrow.w1.s1.kg">
+                <input placeholder="Wdh" data-k="we.dbrow.w1.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="we.dbrow.w1.s2.kg">
+                <input placeholder="Wdh" data-k="we.dbrow.w1.s2.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S3</div>
+                <input placeholder="kg" data-k="we.dbrow.w1.s3.kg">
+                <input placeholder="Wdh" data-k="we.dbrow.w1.s3.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="we.dbrow.w1.comment" placeholder="Kommentar Woche 1"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        
+        <details class="week">
+          <summary>W2</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="we.dbrow.w2.s1.kg">
+                <input placeholder="Wdh" data-k="we.dbrow.w2.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="we.dbrow.w2.s2.kg">
+                <input placeholder="Wdh" data-k="we.dbrow.w2.s2.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S3</div>
+                <input placeholder="kg" data-k="we.dbrow.w2.s3.kg">
+                <input placeholder="Wdh" data-k="we.dbrow.w2.s3.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="we.dbrow.w2.comment" placeholder="Kommentar Woche 2"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        
+        <details class="week">
+          <summary>W3</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="we.dbrow.w3.s1.kg">
+                <input placeholder="Wdh" data-k="we.dbrow.w3.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="we.dbrow.w3.s2.kg">
+                <input placeholder="Wdh" data-k="we.dbrow.w3.s2.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S3</div>
+                <input placeholder="kg" data-k="we.dbrow.w3.s3.kg">
+                <input placeholder="Wdh" data-k="we.dbrow.w3.s3.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="we.dbrow.w3.comment" placeholder="Kommentar Woche 3"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        
+        <details class="week">
+          <summary>W4</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="we.dbrow.w4.s1.kg">
+                <input placeholder="Wdh" data-k="we.dbrow.w4.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="we.dbrow.w4.s2.kg">
+                <input placeholder="Wdh" data-k="we.dbrow.w4.s2.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S3</div>
+                <input placeholder="kg" data-k="we.dbrow.w4.s3.kg">
+                <input placeholder="Wdh" data-k="we.dbrow.w4.s3.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="we.dbrow.w4.comment" placeholder="Kommentar Woche 4"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        </div>
+    <div class="exercise"><div class="ename">Face Pulls</div><div class="esub">3×12–15</div>
+        <details class="week">
+          <summary>W1</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="we.face.w1.s1.kg">
+                <input placeholder="Wdh" data-k="we.face.w1.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="we.face.w1.s2.kg">
+                <input placeholder="Wdh" data-k="we.face.w1.s2.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S3</div>
+                <input placeholder="kg" data-k="we.face.w1.s3.kg">
+                <input placeholder="Wdh" data-k="we.face.w1.s3.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="we.face.w1.comment" placeholder="Kommentar Woche 1"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        
+        <details class="week">
+          <summary>W2</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="we.face.w2.s1.kg">
+                <input placeholder="Wdh" data-k="we.face.w2.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="we.face.w2.s2.kg">
+                <input placeholder="Wdh" data-k="we.face.w2.s2.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S3</div>
+                <input placeholder="kg" data-k="we.face.w2.s3.kg">
+                <input placeholder="Wdh" data-k="we.face.w2.s3.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="we.face.w2.comment" placeholder="Kommentar Woche 2"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        
+        <details class="week">
+          <summary>W3</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="we.face.w3.s1.kg">
+                <input placeholder="Wdh" data-k="we.face.w3.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="we.face.w3.s2.kg">
+                <input placeholder="Wdh" data-k="we.face.w3.s2.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S3</div>
+                <input placeholder="kg" data-k="we.face.w3.s3.kg">
+                <input placeholder="Wdh" data-k="we.face.w3.s3.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="we.face.w3.comment" placeholder="Kommentar Woche 3"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        
+        <details class="week">
+          <summary>W4</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="we.face.w4.s1.kg">
+                <input placeholder="Wdh" data-k="we.face.w4.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="we.face.w4.s2.kg">
+                <input placeholder="Wdh" data-k="we.face.w4.s2.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S3</div>
+                <input placeholder="kg" data-k="we.face.w4.s3.kg">
+                <input placeholder="Wdh" data-k="we.face.w4.s3.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="we.face.w4.comment" placeholder="Kommentar Woche 4"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        </div>
+    <div class="exercise"><div class="ename">Hammercurls</div><div class="esub">3×8–12</div>
+        <details class="week">
+          <summary>W1</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="we.ham.w1.s1.kg">
+                <input placeholder="Wdh" data-k="we.ham.w1.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="we.ham.w1.s2.kg">
+                <input placeholder="Wdh" data-k="we.ham.w1.s2.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S3</div>
+                <input placeholder="kg" data-k="we.ham.w1.s3.kg">
+                <input placeholder="Wdh" data-k="we.ham.w1.s3.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="we.ham.w1.comment" placeholder="Kommentar Woche 1"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        
+        <details class="week">
+          <summary>W2</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="we.ham.w2.s1.kg">
+                <input placeholder="Wdh" data-k="we.ham.w2.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="we.ham.w2.s2.kg">
+                <input placeholder="Wdh" data-k="we.ham.w2.s2.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S3</div>
+                <input placeholder="kg" data-k="we.ham.w2.s3.kg">
+                <input placeholder="Wdh" data-k="we.ham.w2.s3.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="we.ham.w2.comment" placeholder="Kommentar Woche 2"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        
+        <details class="week">
+          <summary>W3</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="we.ham.w3.s1.kg">
+                <input placeholder="Wdh" data-k="we.ham.w3.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="we.ham.w3.s2.kg">
+                <input placeholder="Wdh" data-k="we.ham.w3.s2.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S3</div>
+                <input placeholder="kg" data-k="we.ham.w3.s3.kg">
+                <input placeholder="Wdh" data-k="we.ham.w3.s3.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="we.ham.w3.comment" placeholder="Kommentar Woche 3"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        
+        <details class="week">
+          <summary>W4</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="we.ham.w4.s1.kg">
+                <input placeholder="Wdh" data-k="we.ham.w4.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="we.ham.w4.s2.kg">
+                <input placeholder="Wdh" data-k="we.ham.w4.s2.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S3</div>
+                <input placeholder="kg" data-k="we.ham.w4.s3.kg">
+                <input placeholder="Wdh" data-k="we.ham.w4.s3.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="we.ham.w4.comment" placeholder="Kommentar Woche 4"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        </div>
+    <div class="exercise"><div class="ename">Bizeps Curls Kabel (einarmig)</div><div class="esub">2–3×12–15</div>
+        <details class="week">
+          <summary>W1</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="we.bi.w1.s1.kg">
+                <input placeholder="Wdh" data-k="we.bi.w1.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="we.bi.w1.s2.kg">
+                <input placeholder="Wdh" data-k="we.bi.w1.s2.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S3</div>
+                <input placeholder="kg" data-k="we.bi.w1.s3.kg">
+                <input placeholder="Wdh" data-k="we.bi.w1.s3.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="we.bi.w1.comment" placeholder="Kommentar Woche 1"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        
+        <details class="week">
+          <summary>W2</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="we.bi.w2.s1.kg">
+                <input placeholder="Wdh" data-k="we.bi.w2.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="we.bi.w2.s2.kg">
+                <input placeholder="Wdh" data-k="we.bi.w2.s2.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S3</div>
+                <input placeholder="kg" data-k="we.bi.w2.s3.kg">
+                <input placeholder="Wdh" data-k="we.bi.w2.s3.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="we.bi.w2.comment" placeholder="Kommentar Woche 2"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        
+        <details class="week">
+          <summary>W3</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="we.bi.w3.s1.kg">
+                <input placeholder="Wdh" data-k="we.bi.w3.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="we.bi.w3.s2.kg">
+                <input placeholder="Wdh" data-k="we.bi.w3.s2.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S3</div>
+                <input placeholder="kg" data-k="we.bi.w3.s3.kg">
+                <input placeholder="Wdh" data-k="we.bi.w3.s3.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="we.bi.w3.comment" placeholder="Kommentar Woche 3"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        
+        <details class="week">
+          <summary>W4</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="we.bi.w4.s1.kg">
+                <input placeholder="Wdh" data-k="we.bi.w4.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="we.bi.w4.s2.kg">
+                <input placeholder="Wdh" data-k="we.bi.w4.s2.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S3</div>
+                <input placeholder="kg" data-k="we.bi.w4.s3.kg">
+                <input placeholder="Wdh" data-k="we.bi.w4.s3.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="we.bi.w4.comment" placeholder="Kommentar Woche 4"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        </div>
+  </details>
+
+  <details class="day">
+    <summary>🔵 Freitag – Arme & Schultern (Haupt-Wachstum)</summary>
+    <div class="exercise"><div class="ename">Schulterdrücken (KH)</div><div class="esub">3×6–8</div>
+        <details class="week">
+          <summary>W1</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="fr.ohp.w1.s1.kg">
+                <input placeholder="Wdh" data-k="fr.ohp.w1.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="fr.ohp.w1.s2.kg">
+                <input placeholder="Wdh" data-k="fr.ohp.w1.s2.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S3</div>
+                <input placeholder="kg" data-k="fr.ohp.w1.s3.kg">
+                <input placeholder="Wdh" data-k="fr.ohp.w1.s3.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="fr.ohp.w1.comment" placeholder="Kommentar Woche 1"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        
+        <details class="week">
+          <summary>W2</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="fr.ohp.w2.s1.kg">
+                <input placeholder="Wdh" data-k="fr.ohp.w2.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="fr.ohp.w2.s2.kg">
+                <input placeholder="Wdh" data-k="fr.ohp.w2.s2.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S3</div>
+                <input placeholder="kg" data-k="fr.ohp.w2.s3.kg">
+                <input placeholder="Wdh" data-k="fr.ohp.w2.s3.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="fr.ohp.w2.comment" placeholder="Kommentar Woche 2"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        
+        <details class="week">
+          <summary>W3</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="fr.ohp.w3.s1.kg">
+                <input placeholder="Wdh" data-k="fr.ohp.w3.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="fr.ohp.w3.s2.kg">
+                <input placeholder="Wdh" data-k="fr.ohp.w3.s2.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S3</div>
+                <input placeholder="kg" data-k="fr.ohp.w3.s3.kg">
+                <input placeholder="Wdh" data-k="fr.ohp.w3.s3.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="fr.ohp.w3.comment" placeholder="Kommentar Woche 3"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        
+        <details class="week">
+          <summary>W4</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="fr.ohp.w4.s1.kg">
+                <input placeholder="Wdh" data-k="fr.ohp.w4.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="fr.ohp.w4.s2.kg">
+                <input placeholder="Wdh" data-k="fr.ohp.w4.s2.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S3</div>
+                <input placeholder="kg" data-k="fr.ohp.w4.s3.kg">
+                <input placeholder="Wdh" data-k="fr.ohp.w4.s3.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="fr.ohp.w4.comment" placeholder="Kommentar Woche 4"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        </div>
+    <div class="exercise"><div class="ename">Seitheben (KH, strikt)</div><div class="esub">4×12–15</div>
+        <details class="week">
+          <summary>W1</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="fr.lat.w1.s1.kg">
+                <input placeholder="Wdh" data-k="fr.lat.w1.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="fr.lat.w1.s2.kg">
+                <input placeholder="Wdh" data-k="fr.lat.w1.s2.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S3</div>
+                <input placeholder="kg" data-k="fr.lat.w1.s3.kg">
+                <input placeholder="Wdh" data-k="fr.lat.w1.s3.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S4</div>
+                <input placeholder="kg" data-k="fr.lat.w1.s4.kg">
+                <input placeholder="Wdh" data-k="fr.lat.w1.s4.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="fr.lat.w1.comment" placeholder="Kommentar Woche 1"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        
+        <details class="week">
+          <summary>W2</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="fr.lat.w2.s1.kg">
+                <input placeholder="Wdh" data-k="fr.lat.w2.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="fr.lat.w2.s2.kg">
+                <input placeholder="Wdh" data-k="fr.lat.w2.s2.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S3</div>
+                <input placeholder="kg" data-k="fr.lat.w2.s3.kg">
+                <input placeholder="Wdh" data-k="fr.lat.w2.s3.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S4</div>
+                <input placeholder="kg" data-k="fr.lat.w2.s4.kg">
+                <input placeholder="Wdh" data-k="fr.lat.w2.s4.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="fr.lat.w2.comment" placeholder="Kommentar Woche 2"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        
+        <details class="week">
+          <summary>W3</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="fr.lat.w3.s1.kg">
+                <input placeholder="Wdh" data-k="fr.lat.w3.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="fr.lat.w3.s2.kg">
+                <input placeholder="Wdh" data-k="fr.lat.w3.s2.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S3</div>
+                <input placeholder="kg" data-k="fr.lat.w3.s3.kg">
+                <input placeholder="Wdh" data-k="fr.lat.w3.s3.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S4</div>
+                <input placeholder="kg" data-k="fr.lat.w3.s4.kg">
+                <input placeholder="Wdh" data-k="fr.lat.w3.s4.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="fr.lat.w3.comment" placeholder="Kommentar Woche 3"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        
+        <details class="week">
+          <summary>W4</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="fr.lat.w4.s1.kg">
+                <input placeholder="Wdh" data-k="fr.lat.w4.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="fr.lat.w4.s2.kg">
+                <input placeholder="Wdh" data-k="fr.lat.w4.s2.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S3</div>
+                <input placeholder="kg" data-k="fr.lat.w4.s3.kg">
+                <input placeholder="Wdh" data-k="fr.lat.w4.s3.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S4</div>
+                <input placeholder="kg" data-k="fr.lat.w4.s4.kg">
+                <input placeholder="Wdh" data-k="fr.lat.w4.s4.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="fr.lat.w4.comment" placeholder="Kommentar Woche 4"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        </div>
+    <div class="exercise"><div class="ename">Seitheben Kabel (einarmig)</div><div class="esub">3×12–15</div>
+        <details class="week">
+          <summary>W1</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="fr.clat.w1.s1.kg">
+                <input placeholder="Wdh" data-k="fr.clat.w1.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="fr.clat.w1.s2.kg">
+                <input placeholder="Wdh" data-k="fr.clat.w1.s2.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S3</div>
+                <input placeholder="kg" data-k="fr.clat.w1.s3.kg">
+                <input placeholder="Wdh" data-k="fr.clat.w1.s3.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="fr.clat.w1.comment" placeholder="Kommentar Woche 1"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        
+        <details class="week">
+          <summary>W2</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="fr.clat.w2.s1.kg">
+                <input placeholder="Wdh" data-k="fr.clat.w2.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="fr.clat.w2.s2.kg">
+                <input placeholder="Wdh" data-k="fr.clat.w2.s2.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S3</div>
+                <input placeholder="kg" data-k="fr.clat.w2.s3.kg">
+                <input placeholder="Wdh" data-k="fr.clat.w2.s3.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="fr.clat.w2.comment" placeholder="Kommentar Woche 2"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        
+        <details class="week">
+          <summary>W3</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="fr.clat.w3.s1.kg">
+                <input placeholder="Wdh" data-k="fr.clat.w3.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="fr.clat.w3.s2.kg">
+                <input placeholder="Wdh" data-k="fr.clat.w3.s2.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S3</div>
+                <input placeholder="kg" data-k="fr.clat.w3.s3.kg">
+                <input placeholder="Wdh" data-k="fr.clat.w3.s3.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="fr.clat.w3.comment" placeholder="Kommentar Woche 3"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        
+        <details class="week">
+          <summary>W4</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="fr.clat.w4.s1.kg">
+                <input placeholder="Wdh" data-k="fr.clat.w4.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="fr.clat.w4.s2.kg">
+                <input placeholder="Wdh" data-k="fr.clat.w4.s2.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S3</div>
+                <input placeholder="kg" data-k="fr.clat.w4.s3.kg">
+                <input placeholder="Wdh" data-k="fr.clat.w4.s3.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="fr.clat.w4.comment" placeholder="Kommentar Woche 4"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        </div>
+    <div class="exercise"><div class="ename">Preacher Curls</div><div class="esub">3×8–12</div>
+        <details class="week">
+          <summary>W1</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="fr.pre.w1.s1.kg">
+                <input placeholder="Wdh" data-k="fr.pre.w1.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="fr.pre.w1.s2.kg">
+                <input placeholder="Wdh" data-k="fr.pre.w1.s2.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S3</div>
+                <input placeholder="kg" data-k="fr.pre.w1.s3.kg">
+                <input placeholder="Wdh" data-k="fr.pre.w1.s3.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="fr.pre.w1.comment" placeholder="Kommentar Woche 1"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        
+        <details class="week">
+          <summary>W2</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="fr.pre.w2.s1.kg">
+                <input placeholder="Wdh" data-k="fr.pre.w2.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="fr.pre.w2.s2.kg">
+                <input placeholder="Wdh" data-k="fr.pre.w2.s2.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S3</div>
+                <input placeholder="kg" data-k="fr.pre.w2.s3.kg">
+                <input placeholder="Wdh" data-k="fr.pre.w2.s3.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="fr.pre.w2.comment" placeholder="Kommentar Woche 2"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        
+        <details class="week">
+          <summary>W3</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="fr.pre.w3.s1.kg">
+                <input placeholder="Wdh" data-k="fr.pre.w3.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="fr.pre.w3.s2.kg">
+                <input placeholder="Wdh" data-k="fr.pre.w3.s2.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S3</div>
+                <input placeholder="kg" data-k="fr.pre.w3.s3.kg">
+                <input placeholder="Wdh" data-k="fr.pre.w3.s3.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="fr.pre.w3.comment" placeholder="Kommentar Woche 3"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        
+        <details class="week">
+          <summary>W4</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="fr.pre.w4.s1.kg">
+                <input placeholder="Wdh" data-k="fr.pre.w4.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="fr.pre.w4.s2.kg">
+                <input placeholder="Wdh" data-k="fr.pre.w4.s2.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S3</div>
+                <input placeholder="kg" data-k="fr.pre.w4.s3.kg">
+                <input placeholder="Wdh" data-k="fr.pre.w4.s3.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="fr.pre.w4.comment" placeholder="Kommentar Woche 4"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        </div>
+    <div class="exercise"><div class="ename">Hammercurls</div><div class="esub">2×10–12</div>
+        <details class="week">
+          <summary>W1</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="fr.ham.w1.s1.kg">
+                <input placeholder="Wdh" data-k="fr.ham.w1.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="fr.ham.w1.s2.kg">
+                <input placeholder="Wdh" data-k="fr.ham.w1.s2.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="fr.ham.w1.comment" placeholder="Kommentar Woche 1"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        
+        <details class="week">
+          <summary>W2</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="fr.ham.w2.s1.kg">
+                <input placeholder="Wdh" data-k="fr.ham.w2.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="fr.ham.w2.s2.kg">
+                <input placeholder="Wdh" data-k="fr.ham.w2.s2.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="fr.ham.w2.comment" placeholder="Kommentar Woche 2"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        
+        <details class="week">
+          <summary>W3</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="fr.ham.w3.s1.kg">
+                <input placeholder="Wdh" data-k="fr.ham.w3.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="fr.ham.w3.s2.kg">
+                <input placeholder="Wdh" data-k="fr.ham.w3.s2.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="fr.ham.w3.comment" placeholder="Kommentar Woche 3"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        
+        <details class="week">
+          <summary>W4</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="fr.ham.w4.s1.kg">
+                <input placeholder="Wdh" data-k="fr.ham.w4.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="fr.ham.w4.s2.kg">
+                <input placeholder="Wdh" data-k="fr.ham.w4.s2.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="fr.ham.w4.comment" placeholder="Kommentar Woche 4"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        </div>
+    <div class="exercise"><div class="ename">Overhead Trizeps Extensions</div><div class="esub">3×8–12</div>
+        <details class="week">
+          <summary>W1</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="fr.trio.w1.s1.kg">
+                <input placeholder="Wdh" data-k="fr.trio.w1.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="fr.trio.w1.s2.kg">
+                <input placeholder="Wdh" data-k="fr.trio.w1.s2.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S3</div>
+                <input placeholder="kg" data-k="fr.trio.w1.s3.kg">
+                <input placeholder="Wdh" data-k="fr.trio.w1.s3.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="fr.trio.w1.comment" placeholder="Kommentar Woche 1"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        
+        <details class="week">
+          <summary>W2</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="fr.trio.w2.s1.kg">
+                <input placeholder="Wdh" data-k="fr.trio.w2.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="fr.trio.w2.s2.kg">
+                <input placeholder="Wdh" data-k="fr.trio.w2.s2.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S3</div>
+                <input placeholder="kg" data-k="fr.trio.w2.s3.kg">
+                <input placeholder="Wdh" data-k="fr.trio.w2.s3.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="fr.trio.w2.comment" placeholder="Kommentar Woche 2"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        
+        <details class="week">
+          <summary>W3</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="fr.trio.w3.s1.kg">
+                <input placeholder="Wdh" data-k="fr.trio.w3.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="fr.trio.w3.s2.kg">
+                <input placeholder="Wdh" data-k="fr.trio.w3.s2.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S3</div>
+                <input placeholder="kg" data-k="fr.trio.w3.s3.kg">
+                <input placeholder="Wdh" data-k="fr.trio.w3.s3.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="fr.trio.w3.comment" placeholder="Kommentar Woche 3"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        
+        <details class="week">
+          <summary>W4</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="fr.trio.w4.s1.kg">
+                <input placeholder="Wdh" data-k="fr.trio.w4.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="fr.trio.w4.s2.kg">
+                <input placeholder="Wdh" data-k="fr.trio.w4.s2.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S3</div>
+                <input placeholder="kg" data-k="fr.trio.w4.s3.kg">
+                <input placeholder="Wdh" data-k="fr.trio.w4.s3.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="fr.trio.w4.comment" placeholder="Kommentar Woche 4"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        </div>
+    <div class="exercise"><div class="ename">Trizeps Pushdowns</div><div class="esub">2×12–15</div>
+        <details class="week">
+          <summary>W1</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="fr.tri.w1.s1.kg">
+                <input placeholder="Wdh" data-k="fr.tri.w1.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="fr.tri.w1.s2.kg">
+                <input placeholder="Wdh" data-k="fr.tri.w1.s2.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="fr.tri.w1.comment" placeholder="Kommentar Woche 1"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        
+        <details class="week">
+          <summary>W2</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="fr.tri.w2.s1.kg">
+                <input placeholder="Wdh" data-k="fr.tri.w2.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="fr.tri.w2.s2.kg">
+                <input placeholder="Wdh" data-k="fr.tri.w2.s2.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="fr.tri.w2.comment" placeholder="Kommentar Woche 2"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        
+        <details class="week">
+          <summary>W3</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="fr.tri.w3.s1.kg">
+                <input placeholder="Wdh" data-k="fr.tri.w3.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="fr.tri.w3.s2.kg">
+                <input placeholder="Wdh" data-k="fr.tri.w3.s2.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="fr.tri.w3.comment" placeholder="Kommentar Woche 3"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        
+        <details class="week">
+          <summary>W4</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="fr.tri.w4.s1.kg">
+                <input placeholder="Wdh" data-k="fr.tri.w4.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="fr.tri.w4.s2.kg">
+                <input placeholder="Wdh" data-k="fr.tri.w4.s2.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="fr.tri.w4.comment" placeholder="Kommentar Woche 4"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        </div>
+  </details>
+
+  <details class="day">
+    <summary>🔵 Samstag – Upper + hintere Kette (systemisch)</summary>
+    <div class="exercise"><div class="ename">Kreuzheben (konventionell)</div><div class="esub">3×4–6 · RIR 2–3</div>
+        <details class="week">
+          <summary>W1</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="sa.dl.w1.s1.kg">
+                <input placeholder="Wdh" data-k="sa.dl.w1.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="sa.dl.w1.s2.kg">
+                <input placeholder="Wdh" data-k="sa.dl.w1.s2.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S3</div>
+                <input placeholder="kg" data-k="sa.dl.w1.s3.kg">
+                <input placeholder="Wdh" data-k="sa.dl.w1.s3.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="sa.dl.w1.comment" placeholder="Kommentar Woche 1"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        
+        <details class="week">
+          <summary>W2</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="sa.dl.w2.s1.kg">
+                <input placeholder="Wdh" data-k="sa.dl.w2.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="sa.dl.w2.s2.kg">
+                <input placeholder="Wdh" data-k="sa.dl.w2.s2.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S3</div>
+                <input placeholder="kg" data-k="sa.dl.w2.s3.kg">
+                <input placeholder="Wdh" data-k="sa.dl.w2.s3.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="sa.dl.w2.comment" placeholder="Kommentar Woche 2"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        
+        <details class="week">
+          <summary>W3</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="sa.dl.w3.s1.kg">
+                <input placeholder="Wdh" data-k="sa.dl.w3.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="sa.dl.w3.s2.kg">
+                <input placeholder="Wdh" data-k="sa.dl.w3.s2.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S3</div>
+                <input placeholder="kg" data-k="sa.dl.w3.s3.kg">
+                <input placeholder="Wdh" data-k="sa.dl.w3.s3.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="sa.dl.w3.comment" placeholder="Kommentar Woche 3"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        
+        <details class="week">
+          <summary>W4</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="sa.dl.w4.s1.kg">
+                <input placeholder="Wdh" data-k="sa.dl.w4.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="sa.dl.w4.s2.kg">
+                <input placeholder="Wdh" data-k="sa.dl.w4.s2.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S3</div>
+                <input placeholder="kg" data-k="sa.dl.w4.s3.kg">
+                <input placeholder="Wdh" data-k="sa.dl.w4.s3.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="sa.dl.w4.comment" placeholder="Kommentar Woche 4"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        </div>
+    <div class="exercise"><div class="ename">Klimmzüge (BW)</div><div class="esub">3×8–12</div>
+        <details class="week">
+          <summary>W1</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="sa.pull.w1.s1.kg">
+                <input placeholder="Wdh" data-k="sa.pull.w1.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="sa.pull.w1.s2.kg">
+                <input placeholder="Wdh" data-k="sa.pull.w1.s2.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S3</div>
+                <input placeholder="kg" data-k="sa.pull.w1.s3.kg">
+                <input placeholder="Wdh" data-k="sa.pull.w1.s3.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="sa.pull.w1.comment" placeholder="Kommentar Woche 1"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        
+        <details class="week">
+          <summary>W2</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="sa.pull.w2.s1.kg">
+                <input placeholder="Wdh" data-k="sa.pull.w2.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="sa.pull.w2.s2.kg">
+                <input placeholder="Wdh" data-k="sa.pull.w2.s2.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S3</div>
+                <input placeholder="kg" data-k="sa.pull.w2.s3.kg">
+                <input placeholder="Wdh" data-k="sa.pull.w2.s3.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="sa.pull.w2.comment" placeholder="Kommentar Woche 2"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        
+        <details class="week">
+          <summary>W3</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="sa.pull.w3.s1.kg">
+                <input placeholder="Wdh" data-k="sa.pull.w3.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="sa.pull.w3.s2.kg">
+                <input placeholder="Wdh" data-k="sa.pull.w3.s2.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S3</div>
+                <input placeholder="kg" data-k="sa.pull.w3.s3.kg">
+                <input placeholder="Wdh" data-k="sa.pull.w3.s3.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="sa.pull.w3.comment" placeholder="Kommentar Woche 3"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        
+        <details class="week">
+          <summary>W4</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="sa.pull.w4.s1.kg">
+                <input placeholder="Wdh" data-k="sa.pull.w4.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="sa.pull.w4.s2.kg">
+                <input placeholder="Wdh" data-k="sa.pull.w4.s2.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S3</div>
+                <input placeholder="kg" data-k="sa.pull.w4.s3.kg">
+                <input placeholder="Wdh" data-k="sa.pull.w4.s3.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="sa.pull.w4.comment" placeholder="Kommentar Woche 4"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        </div>
+    <div class="exercise"><div class="ename">Langhantelrudern</div><div class="esub">3×6–8</div>
+        <details class="week">
+          <summary>W1</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="sa.row.w1.s1.kg">
+                <input placeholder="Wdh" data-k="sa.row.w1.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="sa.row.w1.s2.kg">
+                <input placeholder="Wdh" data-k="sa.row.w1.s2.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S3</div>
+                <input placeholder="kg" data-k="sa.row.w1.s3.kg">
+                <input placeholder="Wdh" data-k="sa.row.w1.s3.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="sa.row.w1.comment" placeholder="Kommentar Woche 1"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        
+        <details class="week">
+          <summary>W2</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="sa.row.w2.s1.kg">
+                <input placeholder="Wdh" data-k="sa.row.w2.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="sa.row.w2.s2.kg">
+                <input placeholder="Wdh" data-k="sa.row.w2.s2.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S3</div>
+                <input placeholder="kg" data-k="sa.row.w2.s3.kg">
+                <input placeholder="Wdh" data-k="sa.row.w2.s3.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="sa.row.w2.comment" placeholder="Kommentar Woche 2"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        
+        <details class="week">
+          <summary>W3</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="sa.row.w3.s1.kg">
+                <input placeholder="Wdh" data-k="sa.row.w3.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="sa.row.w3.s2.kg">
+                <input placeholder="Wdh" data-k="sa.row.w3.s2.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S3</div>
+                <input placeholder="kg" data-k="sa.row.w3.s3.kg">
+                <input placeholder="Wdh" data-k="sa.row.w3.s3.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="sa.row.w3.comment" placeholder="Kommentar Woche 3"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        
+        <details class="week">
+          <summary>W4</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="sa.row.w4.s1.kg">
+                <input placeholder="Wdh" data-k="sa.row.w4.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="sa.row.w4.s2.kg">
+                <input placeholder="Wdh" data-k="sa.row.w4.s2.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S3</div>
+                <input placeholder="kg" data-k="sa.row.w4.s3.kg">
+                <input placeholder="Wdh" data-k="sa.row.w4.s3.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="sa.row.w4.comment" placeholder="Kommentar Woche 4"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        </div>
+    <div class="exercise"><div class="ename">Schrägbankdrücken (Erhalt)</div><div class="esub">2×8</div>
+        <details class="week">
+          <summary>W1</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="sa.ib.w1.s1.kg">
+                <input placeholder="Wdh" data-k="sa.ib.w1.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="sa.ib.w1.s2.kg">
+                <input placeholder="Wdh" data-k="sa.ib.w1.s2.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="sa.ib.w1.comment" placeholder="Kommentar Woche 1"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        
+        <details class="week">
+          <summary>W2</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="sa.ib.w2.s1.kg">
+                <input placeholder="Wdh" data-k="sa.ib.w2.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="sa.ib.w2.s2.kg">
+                <input placeholder="Wdh" data-k="sa.ib.w2.s2.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="sa.ib.w2.comment" placeholder="Kommentar Woche 2"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        
+        <details class="week">
+          <summary>W3</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="sa.ib.w3.s1.kg">
+                <input placeholder="Wdh" data-k="sa.ib.w3.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="sa.ib.w3.s2.kg">
+                <input placeholder="Wdh" data-k="sa.ib.w3.s2.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="sa.ib.w3.comment" placeholder="Kommentar Woche 3"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        
+        <details class="week">
+          <summary>W4</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="sa.ib.w4.s1.kg">
+                <input placeholder="Wdh" data-k="sa.ib.w4.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="sa.ib.w4.s2.kg">
+                <input placeholder="Wdh" data-k="sa.ib.w4.s2.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="sa.ib.w4.comment" placeholder="Kommentar Woche 4"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        </div>
+    <div class="exercise"><div class="ename">Butterfly / Kabel Flys</div><div class="esub">2×12–15</div>
+        <details class="week">
+          <summary>W1</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="sa.fly.w1.s1.kg">
+                <input placeholder="Wdh" data-k="sa.fly.w1.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="sa.fly.w1.s2.kg">
+                <input placeholder="Wdh" data-k="sa.fly.w1.s2.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="sa.fly.w1.comment" placeholder="Kommentar Woche 1"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        
+        <details class="week">
+          <summary>W2</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="sa.fly.w2.s1.kg">
+                <input placeholder="Wdh" data-k="sa.fly.w2.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="sa.fly.w2.s2.kg">
+                <input placeholder="Wdh" data-k="sa.fly.w2.s2.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="sa.fly.w2.comment" placeholder="Kommentar Woche 2"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        
+        <details class="week">
+          <summary>W3</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="sa.fly.w3.s1.kg">
+                <input placeholder="Wdh" data-k="sa.fly.w3.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="sa.fly.w3.s2.kg">
+                <input placeholder="Wdh" data-k="sa.fly.w3.s2.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="sa.fly.w3.comment" placeholder="Kommentar Woche 3"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        
+        <details class="week">
+          <summary>W4</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="sa.fly.w4.s1.kg">
+                <input placeholder="Wdh" data-k="sa.fly.w4.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="sa.fly.w4.s2.kg">
+                <input placeholder="Wdh" data-k="sa.fly.w4.s2.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="sa.fly.w4.comment" placeholder="Kommentar Woche 4"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        </div>
+    <div class="exercise"><div class="ename">Face Pulls</div><div class="esub">3×12–15</div>
+        <details class="week">
+          <summary>W1</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="sa.face.w1.s1.kg">
+                <input placeholder="Wdh" data-k="sa.face.w1.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="sa.face.w1.s2.kg">
+                <input placeholder="Wdh" data-k="sa.face.w1.s2.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S3</div>
+                <input placeholder="kg" data-k="sa.face.w1.s3.kg">
+                <input placeholder="Wdh" data-k="sa.face.w1.s3.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="sa.face.w1.comment" placeholder="Kommentar Woche 1"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        
+        <details class="week">
+          <summary>W2</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="sa.face.w2.s1.kg">
+                <input placeholder="Wdh" data-k="sa.face.w2.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="sa.face.w2.s2.kg">
+                <input placeholder="Wdh" data-k="sa.face.w2.s2.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S3</div>
+                <input placeholder="kg" data-k="sa.face.w2.s3.kg">
+                <input placeholder="Wdh" data-k="sa.face.w2.s3.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="sa.face.w2.comment" placeholder="Kommentar Woche 2"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        
+        <details class="week">
+          <summary>W3</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="sa.face.w3.s1.kg">
+                <input placeholder="Wdh" data-k="sa.face.w3.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="sa.face.w3.s2.kg">
+                <input placeholder="Wdh" data-k="sa.face.w3.s2.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S3</div>
+                <input placeholder="kg" data-k="sa.face.w3.s3.kg">
+                <input placeholder="Wdh" data-k="sa.face.w3.s3.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="sa.face.w3.comment" placeholder="Kommentar Woche 3"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        
+        <details class="week">
+          <summary>W4</summary>
+          <div class="week-content">
+            <div class="sets">
+              
+              <div class="set-row">
+                <div class="slabel">S1</div>
+                <input placeholder="kg" data-k="sa.face.w4.s1.kg">
+                <input placeholder="Wdh" data-k="sa.face.w4.s1.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S2</div>
+                <input placeholder="kg" data-k="sa.face.w4.s2.kg">
+                <input placeholder="Wdh" data-k="sa.face.w4.s2.rep">
+              </div>
+            
+              <div class="set-row">
+                <div class="slabel">S3</div>
+                <input placeholder="kg" data-k="sa.face.w4.s3.kg">
+                <input placeholder="Wdh" data-k="sa.face.w4.s3.rep">
+              </div>
+            
+            </div>
+            <div class="cbox">
+              <details class="comment-details">
+                <summary>Kommentar</summary>
+                <div class="comment-wrap">
+                  <textarea class="comment" rows="1" data-k="sa.face.w4.comment" placeholder="Kommentar Woche 4"></textarea>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+        </div>
+  </details>
+
+  <div class="footer">Offline-fähig bei Web-Kontext · Wochen- & Satztracking</div>
+</div>
+
+<script>
+function autoResize(t){ t.style.height='auto'; t.style.height=t.scrollHeight+'px'; }
+document.addEventListener('input', e=>{
+  if(e.target.classList.contains('comment')) autoResize(e.target);
+});
+</script>
+
+<script>
+/* ===== Persistenz (iOS/Safari) =====
+   Speichert alle Felder (input/textarea) via localStorage anhand data-k.
+   Hinweis: Funktioniert NICHT im privaten Modus / wenn Website-Daten blockiert sind.
+*/
+const STORE_PREFIX = 'luca_training_v1:';
+
+function storageAvailable() {
+  try {
+    const x = '__t__';
+    localStorage.setItem(x, x);
+    localStorage.removeItem(x);
+    return true;
+  } catch (e) { return false; }
+}
+
+function keyFor(el){
+  const k = el.getAttribute('data-k') || el.name || el.id;
+  if(!k) return null;
+  return STORE_PREFIX + k;
+}
+
+function loadAll(){
+  document.querySelectorAll('input[data-k], textarea[data-k]').forEach(el=>{
+    const k = keyFor(el);
+    if(!k) return;
+    const v = localStorage.getItem(k);
+    if(v !== null){
+      el.value = v;
+      if(el.classList.contains('comment')) autoResize(el);
+    }
+  });
+}
+
+let saveTimer = null;
+function queueSave(el){
+  const k = keyFor(el);
+  if(!k) return;
+  const v = el.value ?? '';
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(()=>{
+    try { localStorage.setItem(k, v); showSaved(); }
+    catch(e){ showSaveError(e); }
+  }, 120);
+}
+
+function showSaved(){
+  const b = document.getElementById('saveBadge');
+  if(!b) return;
+  b.classList.add('on');
+  clearTimeout(b._t);
+  b._t = setTimeout(()=>b.classList.remove('on'), 900);
+}
+
+function showSaveError(e){
+  const b = document.getElementById('saveBadge');
+  if(!b) return;
+  b.textContent = 'Speichern nicht möglich';
+  b.classList.add('err','on');
+  clearTimeout(b._t);
+  b._t = setTimeout(()=>{
+    b.classList.remove('on');
+    b.classList.remove('err');
+    b.textContent = 'Gespeichert';
+  }, 2500);
+}
+
+document.addEventListener('DOMContentLoaded', ()=>{
+  const ok = storageAvailable();
+  const warn = document.getElementById('storageWarn');
+  if(!ok){
+    if(warn) warn.style.display = 'block';
+    return;
+  }
+  loadAll();
+});
+
+document.addEventListener('input', (e)=>{
+  const el = e.target;
+  if(el.matches('input[data-k], textarea[data-k]')) queueSave(el);
+});
+</script>
+
+</body>
+</html>
